@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DAL_Empty.Migrations
 {
     [DbContext(typeof(DbContextApp))]
-    [Migration("20250702140315_fix-db5")]
-    partial class fixdb5
+    [Migration("20250704014416_hihi")]
+    partial class hihi
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -39,11 +39,6 @@ namespace DAL_Empty.Migrations
 
                     b.Property<DateTime?>("Birthday")
                         .HasColumnType("datetime");
-
-                    b.Property<string>("Code")
-                        .HasMaxLength(20)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(20)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -140,10 +135,16 @@ namespace DAL_Empty.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id")
                         .HasName("PK__Brand__3214EC276639C5AD");
@@ -217,11 +218,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
-
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -306,10 +302,16 @@ namespace DAL_Empty.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id")
                         .HasName("PK__Color__3214EC273972E99E");
@@ -327,11 +329,6 @@ namespace DAL_Empty.Migrations
 
                     b.Property<DateTime?>("Birthday")
                         .HasColumnType("datetime");
-
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<DateTime?>("CreateAt")
                         .HasColumnType("datetime");
@@ -436,11 +433,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -459,11 +451,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
-
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<DateTime?>("CreationDate")
                         .HasColumnType("datetime");
@@ -528,11 +515,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<Guid?>("OrderId")
                         .IsRequired()
                         .HasColumnType("uniqueidentifier");
@@ -594,11 +576,6 @@ namespace DAL_Empty.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
-
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<DateTime?>("CreateAt")
                         .IsRequired()
@@ -690,12 +667,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -714,12 +685,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -744,12 +709,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime");
 
@@ -767,9 +726,6 @@ namespace DAL_Empty.Migrations
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(10, 2)");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime");
@@ -796,10 +752,6 @@ namespace DAL_Empty.Migrations
 
                     b.Property<Guid?>("CategoryId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("ColorId")
                         .HasColumnType("uniqueidentifier");
@@ -862,12 +814,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
@@ -940,12 +886,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<string>("Comment")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -989,12 +929,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<Guid?>("OrderDetailId")
                         .IsRequired()
                         .HasColumnType("uniqueidentifier");
@@ -1028,11 +962,6 @@ namespace DAL_Empty.Migrations
                         .HasColumnName("ID")
                         .HasDefaultValueSql("(newid())");
 
-                    b.Property<string>("Code")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -1054,14 +983,20 @@ namespace DAL_Empty.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasMaxLength(50)
+                        .HasMaxLength(20)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id")
                         .HasName("PK__Size__3214EC27F999BE80");
@@ -1081,12 +1016,6 @@ namespace DAL_Empty.Migrations
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
 
                     b.Property<string>("Contact")
                         .IsRequired()

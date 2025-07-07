@@ -12,7 +12,7 @@ namespace DAL_Empty.Models
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=LAP4HUNG;Database=DATN_8;Trusted_Connection=True;TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer("Server=DESKTOP-SACLQR8;Database=DATN_Git;Trusted_Connection=True;TrustServerCertificate=true;");
         }
         public virtual DbSet<Account> Accounts { get; set; }
 

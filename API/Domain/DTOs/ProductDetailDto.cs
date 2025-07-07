@@ -30,7 +30,7 @@ public class ProductDetailDto
 
     public Guid? SupplierId { get; set; }
     public string SupplierName { get; set; } = string.Empty;
-
+    
     public ProductDetailStatus Status { get; set; }
     public string StatusName => Status.ToString(); // Hiển thị dạng chữ
 }

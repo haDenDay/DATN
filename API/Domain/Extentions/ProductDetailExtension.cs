@@ -34,8 +34,12 @@ public static class ProductDetailExtensions
 
             SupplierId = p.SupplierId,
             SupplierName = p.Supplier?.Name ?? string.Empty,
+           
+          
 
-            Status = p.Status
+            Status = p.Status,
+            
+            
         };
     }
 }
